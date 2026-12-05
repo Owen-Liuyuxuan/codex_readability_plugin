@@ -1,0 +1,4 @@
+interface:
+  display_name: "面向读者的项目交付"
+  short_description: "按使用者、后续开发者与学习者的实际任务，整理并复核文档、Skill 和界面说明"
+  default_prompt: "用 $maintainable-project-handoff 整理并复核当前项目的交付材料，检查读者视角、操作路径、事实与源码可维护性。"

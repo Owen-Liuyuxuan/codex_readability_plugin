@@ -1,0 +1,6 @@
+interface:
+  display_name: "文档去防御腔"
+  short_description: "手动清理仓库中的防御性套话与自证叙述，按使用者和后续开发者视角重写"
+  default_prompt: "用 $reader-first-rewrite 清理当前代码库中的防御性套话和作者视角叙述，直接重写相关源文件，并在本会话后续写作中沿用读者视角。"
+policy:
+  allow_implicit_invocation: false

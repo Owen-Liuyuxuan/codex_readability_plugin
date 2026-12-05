@@ -1,0 +1,4 @@
+interface:
+  display_name: "安装 Codex Readability"
+  short_description: "检查现有 Codex 环境，计划安装写作原则与 Skill，并支持更新、冲突处理和恢复"
+  default_prompt: "用 $install-readability 检查当前 Codex 环境，安装或更新 Codex Readability，核对变更并保留已有定制。"

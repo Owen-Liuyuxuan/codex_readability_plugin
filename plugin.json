@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "codex-readability",
+  "version": "1.0.0",
+  "description": "Reader-first writing guidance, project handoff review, and manually invoked prose rewriting for Codex.",
+  "repository": "https://github.com/Owen-Liuyuxuan/codex_readability_plugin",
+  "keywords": ["codex", "documentation", "readability", "skills"],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/install-readability/SKILL.md",
+      "interface": {
+        "displayName": "Codex Readability",
+        "shortDescription": "面向读者写作，检查项目交付，手动重写防御性套话"
+      }
+    }
+  }
+}
