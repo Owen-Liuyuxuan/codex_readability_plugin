@@ -4,6 +4,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -104,6 +105,43 @@ class InstallationTests(unittest.TestCase):
         self.assertNotIn("New package content", (self.skills / "reader-first-rewrite/SKILL.md").read_text())
         installer.rollback(self.home)
         self.assertFalse((self.home / "AGENTS.md").exists())
+
+    def test_teaching_references_resolve_after_skills_only_install(self):
+        self.apply(components="skills")
+        for name, filename in (
+            ("maintainable-project-handoff", "lesson-design.md"),
+            ("reader-first-rewrite", "teaching-rewrite.md"),
+        ):
+            with self.subTest(skill=name):
+                folder = self.skills / name
+                entry = (folder / "SKILL.md").read_text(encoding="utf-8")
+                links = re.findall(r"\]\((references/[^)#]+)", entry)
+                guide = folder / "references" / filename
+                self.assertIn(guide, [folder / link for link in links])
+                self.assertEqual((ROOT / "skills" / name / "references" / filename).read_bytes(),
+                                 guide.read_bytes())
+
+    def test_guidance_and_nested_guide_update_roll_back_together(self):
+        profile = self.add_agents()
+        self.apply()
+        previous = profile.read_bytes()
+        guide = Path("maintainable-project-handoff/references/lesson-design.md")
+        installed = self.skills / guide
+        original = installed.read_bytes()
+        rules = self.source / "guidance/reader-first.md"
+        rules.write_bytes(rules.read_bytes() + b"\nNew teaching advice.\n")
+        revised = original + b"\nAnother worked example.\n"
+        (self.source / "skills" / guide).write_bytes(revised)
+        update = self.apply()
+        self.assertCountEqual(["guidance", "skill:maintainable-project-handoff"], update["changed"])
+        self.assertEqual(revised, installed.read_bytes())
+        self.assertIn(b"New teaching advice.", profile.read_bytes())
+        self.assertTrue(profile.read_bytes().startswith(b"# Existing preferences"))
+        self.assertEqual(1, profile.read_bytes().count(installer.START))
+        self.assertEqual("already-current", self.apply()["result"])
+        installer.rollback(self.home)
+        self.assertEqual(original, installed.read_bytes())
+        self.assertEqual(previous, profile.read_bytes())
 
     def test_different_unmanaged_skill_conflicts_without_writes(self):
         existing = self.skills / "reader-first-rewrite"

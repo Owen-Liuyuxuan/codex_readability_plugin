@@ -1,6 +1,6 @@
 ---
 name: reader-first-rewrite
-description: Manually invoked cleanup of defensive, self-justifying, and author-centered prose in a repository. Rewrite documentation, teaching materials, Agent Skills, and interface text around the reader's actual task. Apply the same reader-first style to subsequent writing in the conversation.
+description: Manually invoked rewrite of defensive, self-justifying or author-centered repository prose. Rebuild compressed teaching notes into lessons students can follow, or edit documentation, Agent Skills and UI text around the reader's task. Continue the style for this conversation.
 ---
 
 # 文档去防御腔
@@ -22,6 +22,12 @@ description: Manually invoked cleanup of defensive, self-justifying, and author-
 - 学习者需要整合订正后的连贯讲解、判据、推导和结论。
 - 作者个人的进度流水、对话摘要、自用提醒和完成自证适合保存在本地工作记录。按照项目约定处理其版本控制归属；有长期价值的结论提炼为维护资料。
 
+## 讲义与互动课先试读一题
+
+处理教学材料时，先读[把技术提要改成学生能跟上的一课](references/teaching-rewrite.md)。即使全文没有一句免责套话，也要检查文体。用作者给出的起点读到第一道题，暂时遮住提示、参考解、运行后才出现的说明和后文。学生要做什么，看到过什么证据，为什么会想到这一步？
+
+把第一次需要猜的地方连同前后的例子、操作和反馈一起改。学生缺少推理依据时，补上比较或演算。前文已教会的内容按需回指。保留要学生探索的部分，按原任务范围处理讲解、题目和界面。完成后用同样的方法复读其余相关练习。
+
 ## 定位并阅读上下文
 
 使用 `rg` 或仓库现有检索工具寻找候选，阅读命中句的段落、标题和相关实现。中文与英文的搜索线索及改写示例见 [识别与改写](references/rewrite-examples.md)，开始处理前阅读一次。
@@ -40,7 +46,7 @@ description: Manually invoked cleanup of defensive, self-justifying, and author-
 
 定位后直接修改源文件，处理完整段落及必要的结构调整：
 
-1. 删除阅读后得不到新事实、下一步行动或理解依据的句子。
+1. 删除阅读后得不到新事实、下一步行动或理解依据的句子。教学中的预测、过渡、反例和回顾可能都在使用同一个事实。先判断删掉后学生还能否解释下一步。
 2. 提取有用事实，直接写当前功能、适用条件、操作、推理和结果。
 3. 将真实限制写成简短的“条件、影响、处理方式”，放在相关任务处；重复出现的详细说明选定一个维护位置，其余位置引用。
 4. 将订正合入当前说明或主解法，按读者使用顺序组织；作者的过程记录按其资料类型另行处理。

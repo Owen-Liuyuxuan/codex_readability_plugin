@@ -1,11 +1,17 @@
 ---
 name: maintainable-project-handoff
-description: Prepare or review reader-facing project materials, including user and developer documentation, teaching resources, Agent Skills, and UI instructions. Use when organizing substantial project docs, turning audit-style records into usable materials, or reviewing a handoff. Scale the review to the change.
+description: Prepare or review reader-facing documentation, Agent Skills and UI instructions. Use for substantial project handoffs, or when designing, writing or reviewing student lessons, lab manuals and interactive tutorials. Check what learners can infer before each exercise.
 ---
 
 # 面向读者的项目交付
 
 先确定读者需要完成的任务，再组织他们需要的事实、解释和步骤。公开或提交到仓库的材料默认服务使用者与后续开发者；教学材料服务学习者。用读者完成任务的路径检查交付质量。
+
+## 起草讲义、实验课或互动教程
+
+处理这类任务时，动笔前读[教学设计与试读](references/lesson-design.md)。从学生最后需要独立作出的判断倒推例子与练习。先试写从第一个问题到第一次独立尝试的一段，检查哪里依赖作者的背景知识，再扩展其他章节。
+
+验收时按实际阅读顺序分别检查学生能否推出来、示例能否复现、页面能否走通。把必须提前教的操作与留给学生的推理分开。复核旧稿时从学生第一次会停下的地方开始，沿用下文的交付检查。
 
 ## 确定读者与内容归属
 

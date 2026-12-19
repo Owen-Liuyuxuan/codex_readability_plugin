@@ -1,6 +1,6 @@
 # Codex Readability
 
-让 Codex 围绕读者的任务写作：直接说明事实、解释与操作，把文档整理成使用者、后续开发者和学习者能接着用的材料。已有仓库里的防御性套话、自证式叙述和作者工作流水，可以用手动 Skill 直接重写。
+让 Codex 围绕读者的任务组织文档、讲义和界面。写教学材料时，从学生已经会的事出发，用例子讲清为什么要这样做，再让学生独立尝试。已有仓库里的防御性套话、自证式叙述和省去关键推理的讲义，可以用手动 Skill 直接重写。
 
 ## 交给 Agent 安装
 
@@ -17,18 +17,38 @@ Agent 需要仓库读取权限、Git 和 Python 3.10+。安装脚本使用 Pytho
 | 组成 | 何时使用 | 作用 |
 | --- | --- | --- |
 | [常驻原则](guidance/reader-first.md) | Codex 加载用户指令时 | 约定读者视角、内容归属、说明方式与源码可读性 |
-| `maintainable-project-handoff` | 整理或复核项目交付材料时，可按任务选用 | 检查文档、教学内容、Skill、界面和实际操作路径 |
-| `reader-first-rewrite` | 用户手动调用 | 直接重写指定仓库中的套话和视角问题，并将读者视角用于本会话后续写作 |
+| `maintainable-project-handoff` | 编写或复核讲义、实验课，整理项目交付材料 | 设计例子和练习，按学生的阅读顺序试读，核对文档、Skill、界面和实际操作路径 |
+| `reader-first-rewrite` | 用户手动调用 | 直接重写指定仓库中的套话、视角问题和过度压缩的教学内容，并在本会话中沿用读者视角 |
 | `install-readability` | 安装、更新、检查或恢复本包时 | 引导 Agent 检查环境并执行安装流程 |
 
-手动清理仓库：
+### 写给学生的材料
+
+日常写作由[常驻原则](guidance/reader-first.md)引导。要从头设计一讲，可以这样调用。
+
+```text
+用 $maintainable-project-handoff 给会写简单查询、还没设计过表的同学写一节实验课。
+让他们学会判断哪些列能共同标识一份文件。保留一次自己选列的机会。
+```
+
+已有讲义读起来像技术提要时，可以要求直接改稿。
+
+```text
+用 $reader-first-rewrite 重写本仓库给学生看的讲义和练习说明。
+按第一次阅读的顺序试做，补上读者需要猜的步骤，保留独立题要考的判断。
+```
+
+参看[数据库实验课的改稿分析](docs/writing-principles.md)、[备课与试读方法](skills/maintainable-project-handoff/references/lesson-design.md)和[改稿前后示例](skills/reader-first-rewrite/references/teaching-rewrite.md)。
+
+### 清理仓库与复核交付
+
+手动清理仓库时可以限定要改的材料。
 
 ```text
 用 $reader-first-rewrite 清理当前仓库的 README、docs 和界面说明。
 阅读上下文后直接重写，保留真实条件、科学结论和可执行步骤。
 ```
 
-复核交付材料：
+复核交付时可以同时检查使用说明和开发文档。
 
 ```text
 用 $maintainable-project-handoff 检查这个项目的使用说明与开发文档，
