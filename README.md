@@ -1,6 +1,6 @@
 # Codex Readability
 
-让 Codex 围绕读者的任务组织文档、讲义和界面。写教学材料时，从学生已经会的事出发，用例子讲清为什么要这样做，再让学生独立尝试。已有仓库里的防御性套话、自证式叙述和省去关键推理的讲义，可以用手动 Skill 直接重写。
+Codex Readability 帮你把项目写给下一位要用它的人。写架构页时，带同事顺着一次请求找到处理它的代码。写排错指南时，告诉用户刚才的操作有没有成功、接下来该查哪里。备课时，再换到学生的位置，看看他们能不能凭前面的例子独立做题。
 
 ## 交给 Agent 安装
 
@@ -16,10 +16,19 @@ Agent 需要仓库读取权限、Git 和 Python 3.10+。安装脚本使用 Pytho
 
 | 组成 | 何时使用 | 作用 |
 | --- | --- | --- |
-| [常驻原则](guidance/reader-first.md) | Codex 加载用户指令时 | 约定读者视角、内容归属、说明方式与源码可读性 |
-| `maintainable-project-handoff` | 编写或复核讲义、实验课，整理项目交付材料 | 设计例子和练习，按学生的阅读顺序试读，核对文档、Skill、界面和实际操作路径 |
+| [常驻原则](guidance/reader-first.md) | Codex 加载用户指令时 | 按读者的需要组织说明，交代结果的适用范围 |
+| `maintainable-project-handoff` | 编写或复核项目资料和教学材料 | 按任务选指南，先试读，再核实内容和操作步骤 |
 | `reader-first-rewrite` | 用户手动调用 | 直接重写指定仓库中的套话、视角问题和过度压缩的教学内容，并在本会话中沿用读者视角 |
 | `install-readability` | 安装、更新、检查或恢复本包时 | 引导 Agent 检查环境并执行安装流程 |
+
+### 给接手项目的同事写一份架构说明
+
+```text
+用 $maintainable-project-handoff 写一份中文架构说明。新同事想知道一次上传
+会经过哪些进程，什么情况下可以安全地关闭页面。请带他找到相关代码和测试。
+```
+
+可以先看[架构指南](skills/maintainable-project-handoff/references/engineering.md)里的图片服务示例，再对照[中文改稿示例](skills/maintainable-project-handoff/references/chinese.md)，看看同一个问题怎样分别讲给用户和开发者听。
 
 ### 写给学生的材料
 

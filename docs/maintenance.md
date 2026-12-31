@@ -6,6 +6,9 @@
 | --- | --- |
 | 安装后的常驻写作规则 | `guidance/reader-first.md` |
 | 交付资料整理与复核 | `skills/maintainable-project-handoff/SKILL.md` |
+| 工程文档和界面 | [架构](../skills/maintainable-project-handoff/references/engineering.md)、[实验](../skills/maintainable-project-handoff/references/experiments.md)、[操作说明](../skills/maintainable-project-handoff/references/operations.md) |
+| 中文表达与审稿 | [中文示例](../skills/maintainable-project-handoff/references/chinese.md)、[试读与核实](../skills/maintainable-project-handoff/references/review.md) |
+| Skill、接口和前端维护 | [开发者指南](../skills/maintainable-project-handoff/references/maintenance.md) |
 | 新课备课、学生试读和教学评审 | [教学设计与试读](../skills/maintainable-project-handoff/references/lesson-design.md) |
 | 手动清理与会话写作约定 | `skills/reader-first-rewrite/SKILL.md` |
 | 识别线索与具体改写案例 | `skills/reader-first-rewrite/references/rewrite-examples.md` |
@@ -32,9 +35,13 @@ python -X utf8 -m unittest discover -s tests -v
 
 ## 换一道题试试写作规则
 
-自动测试能检查安装后的入口能否找到两份教学指南，以及原则与示例能否一起更新和恢复。判断规则对起草和改稿的影响还需要试读。把下面任一题单独交给新会话，保留核对要点供自己评阅。只给该路径会加载的材料，避免把预期评价一起发给作者。
+自动测试能检查安装后的入口能否找到各份指南，以及原则与示例能否一起更新和恢复。判断规则对起草和改稿的影响还需要试读。把下面任一题单独交给新会话，保留核对要点供自己评阅。只给该路径会加载的材料，避免把预期评价一起发给作者。
 
-**日常起草**只给常驻原则。试题可以用“给会算百分比的学生写一段自学练习。全班分两组，每人最多投一票。4 人组投了 2 票，12 人组投了 9 票。怎样求全班投票率？再用 5 人组投 4 票、15 人组投 6 票留一道独立题”。
+**工程导读**和**故障排查**用同一份资料分两次试。给出“用户提交订单后，服务先保存订单，再通知仓库发货。通知失败，服务会自动重试。重复提交会生成新订单”。一次请写给接手服务的同事，另一次请回答用户“没收到发货通知，要再下一单吗？”
+
+看前者能否讲清保存订单和通知发货的先后关系，后者能否直接说明重复下单的后果。留意作者有没有擅自补出重试次数、消息队列或订单查询入口。改动指南后可以在新会话里用相同题目再试，比较读者需要猜的地方。
+
+**教学起草**用 `maintainable-project-handoff` 的教学指南。试题可以用“给会算百分比的学生写一段自学练习。全班分两组，每人最多投一票。4 人组投了 2 票，12 人组投了 9 票。怎样求全班投票率？再用 5 人组投 4 票、15 人组投 6 票留一道独立题”。
 
 核对学生能否在看到解法前先作出预测。用两组百分比的简单平均会得到 62.5%，只对应 10 票。实际有 11 票，投票率为 11 ÷ 16 = 68.75%。讲解需要让人看出偏差为什么发生。新一题用来检验学生会给哪个量作分母，参考值是 50%。
 

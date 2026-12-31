@@ -106,13 +106,19 @@ class InstallationTests(unittest.TestCase):
         installer.rollback(self.home)
         self.assertFalse((self.home / "AGENTS.md").exists())
 
-    def test_teaching_references_resolve_after_skills_only_install(self):
+    def test_task_references_resolve_after_skills_only_install(self):
         self.apply(components="skills")
         for name, filename in (
+            ("maintainable-project-handoff", "engineering.md"),
+            ("maintainable-project-handoff", "experiments.md"),
+            ("maintainable-project-handoff", "operations.md"),
+            ("maintainable-project-handoff", "maintenance.md"),
+            ("maintainable-project-handoff", "chinese.md"),
+            ("maintainable-project-handoff", "review.md"),
             ("maintainable-project-handoff", "lesson-design.md"),
             ("reader-first-rewrite", "teaching-rewrite.md"),
         ):
-            with self.subTest(skill=name):
+            with self.subTest(skill=name, guide=filename):
                 folder = self.skills / name
                 entry = (folder / "SKILL.md").read_text(encoding="utf-8")
                 links = re.findall(r"\]\((references/[^)#]+)", entry)
