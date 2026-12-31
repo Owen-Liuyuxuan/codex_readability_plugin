@@ -1,30 +1,30 @@
 ---
 name: maintainable-project-handoff
-description: Write or review READMEs, architecture guides, runbooks, experiment reports, UI copy, Agent Skills and maintainable frontend code. Also use for lesson plans, labs and interactive tutorials. Select the guide for the intended reader.
+description: 为要运行、排错或接手软件的人写工程文档。适用于 README、架构说明、部署与复现步骤、配置、实验报告、界面文案、Skill 编写、中文技术改稿和项目交付核实。Use for software documentation and engineering handoffs.
 ---
 
 # 按读者的任务写文档
 
-先试着用一两句话回答读者最想问的事。比如，同事问“导出的文件里怎么没有我刚改的代码？”你大概会说“这里用的是 `git archive HEAD`，它读的是当前提交。先提交你要带走的改动，再导出一次。”这两句就可以写进排错指南。
+同事问“导出的文件里怎么没有我刚改的代码？”你大概会说“这里用的是 `git archive HEAD`，它读的是当前提交。先提交你要带走的改动，再导出一次。”这两句就可以写进排错指南。
 
 同一件事写进发布步骤，顺序就变了。把“提交要发布的改动”放在导出命令前面，读者就有机会一次做对。
 
-## 这次要写什么
+## 先读手头这项任务的指南
 
-动笔或审稿前，先读与手头这部分对应的指南。一份网页既讲架构又教人安装，就在写到安装时再读操作指南。
-
-| 读者想做的事 | 打开这份指南 |
+| 这次要做什么 | 从哪里开始 |
 | --- | --- |
-| 了解项目、读源码、选择运行方式 | [README 与架构](references/engineering.md) |
-| 比较实验结果、判断数据能说明什么 | [实验与测试报告](references/experiments.md) |
-| 安装、发布、复现、排错，或在界面上完成操作 | [操作说明与界面](references/operations.md) |
-| 维护 Skill、接口说明或手写前端源码 | [给接手的开发者](references/maintenance.md) |
-| 跟着讲义、实验课或互动教程学会一项本领 | [教学设计与试读](references/lesson-design.md) |
+| 写 README 或架构说明，讲清系统怎样运行，解释接口、配置或迁移方案 | [带新同事读懂项目](references/engineering.md) |
+| 教人安装、发布、复现、排错，或写界面提示 | [操作步骤和界面](references/operations.md) |
+| 比较实验结果，解释一组数字 | [实验与测试报告](references/experiments.md) |
+| 改掉生硬的中文，让读者一眼看懂谁该做什么 | [中文改稿示例](references/chinese.md) |
+| 复核交付材料，编写或检查 Skill | [试读与核实](references/review.md) |
 
-写中文初稿或改稿时，读一读[中文改稿示例](references/chinese.md)。遇到一个词怎么翻都别扭，先看看它在这里指什么。
+比如写中文架构页，先沿着一条数据流讲清系统怎样工作。改稿时，对照中文示例读一遍最难懂的段落。交付前再按试读指南走一遍。
 
-## 写完以后，换个位置读一遍
+## 写完后，从读者打开的第一页看起
 
-做完一长串开发和测试，先重读用户最初的要求和后来补充的意见。合上工作记录，只看交付物。读者从哪里开始？读到哪一句，需要知道只有你在调试时才见过的事？
+刚做完一连串改动和测试，最容易把调试时才弄明白的事当成常识。回头对照最初的目标和中途改过的要求，合上开发笔记。一个没跟你一起调试过的人，读到哪里会接不下去？
 
-先找出读者会卡住的地方，再对照实现检查事实。完整交付或请人审稿时，读[试读与核实](references/review.md)。补一个漏掉的参数，改那一行就够了。要是读者连为什么走这一步都不清楚，把前因后果放回同一段，连着上下文再读一次。
+漏了一个参数，补上就好。要是读者连为什么走这一步都不清楚，把原因和做法放回同一段，再从上一步读过来。
+
+最后对照源码核实入口、默认值和关键行为，照着文档试一次命令。交稿时说清哪些步骤实际跑过，哪些只看过实现。

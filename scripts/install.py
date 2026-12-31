@@ -14,7 +14,7 @@ import uuid
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ("maintainable-project-handoff", "reader-first-rewrite", "install-readability")
+SKILLS = ("maintainable-project-handoff", "lesson-design", "reader-first-rewrite", "install-readability")
 START = b"<!-- codex-readability:begin -->"
 END = b"<!-- codex-readability:end -->"
 FORMAT = 1

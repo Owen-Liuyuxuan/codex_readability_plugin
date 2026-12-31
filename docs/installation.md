@@ -1,5 +1,7 @@
 # 安装、更新与恢复
 
+2.0 将备课和学生试读移到独立的 `lesson-design`。从 1.x 升级时，完整安装会更新工程 Skill 并新增教学 Skill。原生插件用户先更新插件，再更新常驻原则。升级后在新会话中检查两个入口。项目里手写的备课指令需要改用 `$lesson-design`。
+
 操作在使用 Codex 的那台机器上进行。准备 Git、Python 3.10+ 和仓库读取权限；由当前用户执行，安装目标是该用户的 Codex 配置与 Skill 目录。
 
 ## Agent 先检查什么
@@ -11,9 +13,9 @@
 
 | 模式 | 合入用户 AGENTS.md | 复制 Skills | 适用环境 |
 | --- | --- | --- | --- |
-| `all`，默认 | 是 | 三个 | 从 Git checkout 完整安装 |
-| `skills` | 保留现状 | 三个 | 已有合适常驻规则，只需要工作流程 |
-| `guidance` | 是 | 复用已加载的 Skills | 原生插件已提供三个 Skill |
+| `all`，默认 | 是 | 四个 | 从 Git checkout 完整安装 |
+| `skills` | 保留现状 | 四个 | 已有合适常驻规则，只需要工作流程 |
+| `guidance` | 是 | 复用已加载的 Skills | 原生插件已提供四个 Skill |
 
 写作规则已有等效内容时，Agent 应结合原文整理集成方式。脚本检查文件状态和路径，语义取舍由 Agent 与使用者确定。
 
@@ -68,7 +70,7 @@ python3 -X utf8 scripts/install.py status
 | 路径 | 内容与维护方式 |
 | --- | --- |
 | `<配置目录>/AGENTS.md` | 追加或更新 `codex-readability:begin/end` 标记之间的原则，区块以外的字节保留 |
-| `<Skill目录>/<名称>/` | 包内三个 Skill 的副本；相同的既有内容直接复用 |
+| `<Skill目录>/<名称>/` | 包内四个 Skill 的副本；相同的既有内容直接复用 |
 | `<配置目录>/readability-plugin/state.json` | 已管理目标的指纹、源码位置、版本及最近一次变更编号 |
 | `<配置目录>/readability-plugin/backups/<编号>/` | 变更前快照、`installed/` 中的安装完成快照及 `transaction.json` |
 

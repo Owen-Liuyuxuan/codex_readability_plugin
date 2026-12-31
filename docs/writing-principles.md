@@ -63,7 +63,7 @@
 
 还有一个容易走过头的地方。教“怎样从时间差算出等待时长”可以换一组数字演示减法，把筛选哪些记录、如何选出最早时刻留给学生。若把原题的完整解法抄到按钮上方，题目就很难再检验独立判断。决定讲多少，取决于这次到底要学生学会哪一步。
 
-写新课时读[教学设计与试读](../skills/maintainable-project-handoff/references/lesson-design.md)。重写旧讲义时可对照[完整的改稿示例](../skills/reader-first-rewrite/references/teaching-rewrite.md)，看问题、样本、推理、命令和练习怎样接成一段。
+写新课时读[教学设计与试读](../skills/lesson-design/SKILL.md)。重写旧讲义时可对照[完整的改稿示例](../skills/reader-first-rewrite/references/teaching-rewrite.md)，看问题、样本、推理、命令和练习怎样接成一段。
 
 ## 让文字和源码都能维护
 
