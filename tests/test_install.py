@@ -59,12 +59,12 @@ class InstallationTests(unittest.TestCase):
         plan = self.plan()
         self.assertFalse(self.home.exists())
         self.assertFalse(self.skills.exists())
-        self.assertEqual(4, len(plan["operations"]))
+        self.assertEqual(5, len(plan["operations"]))
 
     def test_fresh_install_and_rollback(self):
         result = self.apply()
         self.assertEqual("installed", result["result"])
-        self.assertEqual(4, len(result["changed"]))
+        self.assertEqual(5, len(result["changed"]))
         self.assertTrue((self.home / "AGENTS.md").exists())
         for name in installer.SKILLS:
             self.assertEqual(installer.fingerprint(self.source / "skills" / name),
@@ -106,13 +106,17 @@ class InstallationTests(unittest.TestCase):
         installer.rollback(self.home)
         self.assertFalse((self.home / "AGENTS.md").exists())
 
-    def test_teaching_references_resolve_after_skills_only_install(self):
+    def test_task_references_resolve_after_skills_only_install(self):
         self.apply(components="skills")
         for name, filename in (
-            ("maintainable-project-handoff", "lesson-design.md"),
+            ("maintainable-project-handoff", "engineering.md"),
+            ("maintainable-project-handoff", "experiments.md"),
+            ("maintainable-project-handoff", "operations.md"),
+            ("maintainable-project-handoff", "chinese.md"),
+            ("maintainable-project-handoff", "review.md"),
             ("reader-first-rewrite", "teaching-rewrite.md"),
         ):
-            with self.subTest(skill=name):
+            with self.subTest(skill=name, guide=filename):
                 folder = self.skills / name
                 entry = (folder / "SKILL.md").read_text(encoding="utf-8")
                 links = re.findall(r"\]\((references/[^)#]+)", entry)
@@ -121,21 +125,43 @@ class InstallationTests(unittest.TestCase):
                 self.assertEqual((ROOT / "skills" / name / "references" / filename).read_bytes(),
                                  guide.read_bytes())
 
+    def test_split_lesson_skill_upgrade_and_rollback(self):
+        engineering = "maintainable-project-handoff"
+        lesson = "lesson-design"
+        package = self.source / "skills"
+        legacy = Path(engineering) / "references/lesson-design.md"
+        (package / legacy).write_bytes(b"Previous teaching guide")
+        old_skills = tuple(name for name in installer.SKILLS if name != lesson)
+        with patch.object(installer, "SKILLS", old_skills):
+            self.apply()
+        original = installer.fingerprint(self.skills)
+        (package / legacy).unlink()
+
+        changes = self.apply()["changed"]
+        self.assertCountEqual(changes, [f"skill:{engineering}", f"skill:{lesson}"])
+        self.assertFalse((self.skills / legacy).exists())
+        self.assertEqual((package / lesson / "SKILL.md").read_bytes(),
+                         (self.skills / lesson / "SKILL.md").read_bytes())
+        self.assertEqual("already-current", self.apply()["result"])
+        installer.rollback(self.home)
+        self.assertEqual(original, installer.fingerprint(self.skills))
+        self.assertFalse((self.skills / lesson).exists())
+
     def test_guidance_and_nested_guide_update_roll_back_together(self):
         profile = self.add_agents()
         self.apply()
         previous = profile.read_bytes()
-        guide = Path("maintainable-project-handoff/references/lesson-design.md")
+        guide = Path("maintainable-project-handoff/references/engineering.md")
         installed = self.skills / guide
         original = installed.read_bytes()
         rules = self.source / "guidance/reader-first.md"
-        rules.write_bytes(rules.read_bytes() + b"\nNew teaching advice.\n")
+        rules.write_bytes(rules.read_bytes() + b"\nNew writing advice.\n")
         revised = original + b"\nAnother worked example.\n"
         (self.source / "skills" / guide).write_bytes(revised)
         update = self.apply()
         self.assertCountEqual(["guidance", "skill:maintainable-project-handoff"], update["changed"])
         self.assertEqual(revised, installed.read_bytes())
-        self.assertIn(b"New teaching advice.", profile.read_bytes())
+        self.assertIn(b"New writing advice.", profile.read_bytes())
         self.assertTrue(profile.read_bytes().startswith(b"# Existing preferences"))
         self.assertEqual(1, profile.read_bytes().count(installer.START))
         self.assertEqual("already-current", self.apply()["result"])

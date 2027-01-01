@@ -1,4 +1,4 @@
 interface:
-  display_name: "面向读者的项目交付"
-  short_description: "整理并复核项目文档、Skill 和界面说明，按学生的起点设计讲义、实验和试读"
-  default_prompt: "用 $maintainable-project-handoff 整理并复核当前项目的交付材料，检查读者视角、操作路径、事实与源码可维护性。"
+  display_name: "工程文档与项目交付"
+  short_description: "带新同事读懂架构，写清操作步骤和实验结果，试读文档并核对实现"
+  default_prompt: "用 $maintainable-project-handoff 整理项目文档，看看新同事能否按说明找到代码、完成操作，再对照实现核实。"

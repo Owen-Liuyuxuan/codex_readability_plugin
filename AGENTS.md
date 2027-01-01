@@ -4,7 +4,7 @@
 
 修改写作规则时，先明确它帮助读者完成什么，再写具体事实、解释与行动。真实限制交代条件、影响和处理方法。检查完整段落与资料用途，结合语义判断搜索命中。
 
-保持两个工作 Skill 的分工：maintainable-project-handoff 用于交付材料整理与复核；reader-first-rewrite 由用户手动调用，直接改写指定仓库并影响本会话后续写作。保留后者的 `allow_implicit_invocation: false`。
+工程文档由 `maintainable-project-handoff` 负责，备课和学生试读由 `lesson-design` 负责。各自的简介和入口只介绍自己的任务。`reader-first-rewrite` 由用户手动调用，直接改写指定仓库并影响本会话后续写作。保留它的 `allow_implicit_invocation: false`。
 
 可移植写作原则维护在 guidance/reader-first.md。安装器与安装 Skill 引用它；规则变化时检查升级行为。机器地址、账号、私人项目记录保存在使用者自己的环境中。
 

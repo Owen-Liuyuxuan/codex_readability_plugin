@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "codex-readability",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "description": "Reader-first writing, lesson design and review, project handoff checks, and manually invoked prose rewriting for Codex.",
   "repository": "https://github.com/Owen-Liuyuxuan/codex_readability_plugin",
   "keywords": ["codex", "documentation", "readability", "teaching", "skills"],
@@ -10,7 +10,7 @@
       "onboardingSkill": "./skills/install-readability/SKILL.md",
       "interface": {
         "displayName": "Codex Readability",
-        "shortDescription": "按学生的起点设计讲义和实验，检查项目交付，手动重写防御性套话"
+        "shortDescription": "分别为工程文档和课程设计提供写作与试读指南，也可手动改写现有材料"
       }
     }
   }

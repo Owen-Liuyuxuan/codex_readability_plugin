@@ -5,7 +5,7 @@ description: Install, update, inspect, or roll back the codex-readability packag
 
 # 安装 Codex Readability
 
-将常驻写作原则和两个工作 Skill 接入使用者的 Codex 环境。先明确目标配置目录与现有安装方式，再生成计划、核对差异并应用。用户已经要求安装时，完成检查后按授权执行。
+将常驻写作原则和三个工作 Skill 接入使用者的 Codex 环境。先明确目标配置目录与现有安装方式，再生成计划、核对差异并应用。用户已经要求安装时，完成检查后按授权执行。
 
 ## 找到安装入口
 
@@ -15,7 +15,7 @@ description: Install, update, inspect, or roll back the codex-readability packag
 
 ## 选择集成方式
 
-- 从 Git checkout 安装：选择 `--components all`，复制三个 Skill，并合入 `guidance/reader-first.md`。
+- 从 Git checkout 安装：选择 `--components all`，复制四个 Skill，并合入 `guidance/reader-first.md`。
 - 已通过 Codex 原生插件加载 Skills：选择 `--components guidance`，复用插件提供的 Skill。
 - 用户仅需要 Skills：选择 `--components skills`。
 

@@ -37,7 +37,7 @@ class PackageTests(unittest.TestCase):
 
     def test_relative_markdown_links(self):
         for path in ROOT.rglob("*.md"):
-            if ".git" in path.parts or ".local" in path.parts:
+            if ".git" in path.parts or ".local" in path.relative_to(ROOT).parts:
                 continue
             for link in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
                 if "://" in link or link.startswith("#"):

@@ -1,6 +1,6 @@
 # Codex Readability
 
-让 Codex 围绕读者的任务组织文档、讲义和界面。写教学材料时，从学生已经会的事出发，用例子讲清为什么要这样做，再让学生独立尝试。已有仓库里的防御性套话、自证式叙述和省去关键推理的讲义，可以用手动 Skill 直接重写。
+Codex Readability 帮你把项目写给下一位要用它的人。写架构页时，带同事顺着一次请求找到处理它的代码。写排错指南时，告诉用户刚才的操作有没有成功、接下来该查哪里。备课时，再换到学生的位置，看看他们能不能凭前面的例子独立做题。
 
 ## 交给 Agent 安装
 
@@ -16,17 +16,29 @@ Agent 需要仓库读取权限、Git 和 Python 3.10+。安装脚本使用 Pytho
 
 | 组成 | 何时使用 | 作用 |
 | --- | --- | --- |
-| [常驻原则](guidance/reader-first.md) | Codex 加载用户指令时 | 约定读者视角、内容归属、说明方式与源码可读性 |
-| `maintainable-project-handoff` | 编写或复核讲义、实验课，整理项目交付材料 | 设计例子和练习，按学生的阅读顺序试读，核对文档、Skill、界面和实际操作路径 |
+| [常驻原则](guidance/reader-first.md) | Codex 加载用户指令时 | 按读者的需要组织说明，交代结果的适用范围 |
+| `maintainable-project-handoff` | 写工程文档、界面提示和 Skill | 讲清系统怎样运行，试读后核对源码和操作步骤 |
+| `lesson-design` | 备课、编写实验或试读讲义 | 从学生要独立做的题倒推例子，逐题查找漏讲的步骤 |
 | `reader-first-rewrite` | 用户手动调用 | 直接重写指定仓库中的套话、视角问题和过度压缩的教学内容，并在本会话中沿用读者视角 |
 | `install-readability` | 安装、更新、检查或恢复本包时 | 引导 Agent 检查环境并执行安装流程 |
 
-### 写给学生的材料
-
-日常写作由[常驻原则](guidance/reader-first.md)引导。要从头设计一讲，可以这样调用。
+### 给接手项目的同事写一份架构说明
 
 ```text
-用 $maintainable-project-handoff 给会写简单查询、还没设计过表的同学写一节实验课。
+用 $maintainable-project-handoff 写一份中文架构说明。新同事想知道付款后
+商户怎样收到通知，什么情况下会收到两次。请带他找到相关代码和测试。
+```
+
+可以先看[架构指南](skills/maintainable-project-handoff/references/engineering.md)里的订单通知和本地日志工具示例，再对照[中文改稿示例](skills/maintainable-project-handoff/references/chinese.md)，看看怎样把“高可靠”讲成读者能核实的具体行为。
+
+### 写给学生的材料
+
+从 2.0 起，备课和学生试读直接用 `$lesson-design`。如果你在项目指令或常用提示里写过“用 `$maintainable-project-handoff` 备课”，升级后把那一处换成新名字。
+
+要从头设计一讲，可以这样交代学生的基础和目标。
+
+```text
+用 $lesson-design 给会写简单查询、还没设计过表的同学写一节实验课。
 让他们学会判断哪些列能共同标识一份文件。保留一次自己选列的机会。
 ```
 
@@ -37,7 +49,7 @@ Agent 需要仓库读取权限、Git 和 Python 3.10+。安装脚本使用 Pytho
 按第一次阅读的顺序试做，补上读者需要猜的步骤，保留独立题要考的判断。
 ```
 
-参看[数据库实验课的改稿分析](docs/writing-principles.md)、[备课与试读方法](skills/maintainable-project-handoff/references/lesson-design.md)和[改稿前后示例](skills/reader-first-rewrite/references/teaching-rewrite.md)。
+参看[数据库实验课的改稿分析](docs/writing-principles.md)、[备课与试读方法](skills/lesson-design/SKILL.md)和[改稿前后示例](skills/reader-first-rewrite/references/teaching-rewrite.md)。
 
 ### 清理仓库与复核交付
 
@@ -59,7 +71,7 @@ Agent 需要仓库读取权限、Git 和 Python 3.10+。安装脚本使用 Pytho
 
 ## 学习与维护
 
-从 [写作原则与改写方法](docs/writing-principles.md) 理解如何判断和重写，再读两个工作 Skill 的执行流程。可复用的长期经验存放在本仓库的 `guidance/` 与 `skills/`，安装后分别进入用户指令和 Skill 目录。
+从 [写作原则与改写方法](docs/writing-principles.md) 理解如何判断和重写，再按任务选择相应的 Skill。可复用的长期经验存放在本仓库的 `guidance/` 与 `skills/`，安装后分别进入用户指令和 Skill 目录。
 
 本仓库也提供标准 `plugin.json`，供支持该格式的 Codex 插件入口使用。通过插件加载 Skills 时，运行 setup 中的安装 Skill，以 `guidance` 模式合入常驻原则。具体入口随客户端提供的插件功能而定，Git checkout 安装可直接使用上面的 Agent 提示词。包结构依据 [OpenAI 插件文档](https://developers.openai.com/plugins/build/plugins)。
 

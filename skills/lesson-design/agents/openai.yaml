@@ -1,0 +1,4 @@
+interface:
+  display_name: "备课与学生试读"
+  short_description: "从学生已经会做的事出发，设计讲义、实验和互动练习，逐题检查推理有没有跳步"
+  default_prompt: "用 $lesson-design 试写一节课，按学生第一次阅读的顺序试做，补齐练习前缺少的解释。"
